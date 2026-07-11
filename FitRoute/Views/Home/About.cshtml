@@ -1,0 +1,47 @@
+﻿@using FitRoute.Models.Constants
+@{
+    Layout = "_SiteLayout";
+    ViewData["Title"] = "About Us";
+}
+<section class="view active" data-view="about">
+    <div class="container">
+        <span class="eyebrow">About FitRoute</span>
+        <h1>Fitness, connected.</h1>
+        <p class="lead">FitRoute is a modern platform that brings together gyms, coaches, and trainees under one roof — making it simple to find the right fit for your fitness journey.</p>
+
+        <div class="grid grid--3 how">
+            <div class="how__card">
+                <span class="how__badge">Trainee</span>
+                <h3>For Users</h3>
+                <ol>
+                    <li>Sign up on the website in minutes.</li>
+                    <li>Add your goals, height and weight.</li>
+                    <li>Browse gyms & coaches filtered for you.</li>
+                    <li>Subscribe and start training.</li>
+                </ol>
+            </div>
+            <div class="how__card">
+                <span class="how__badge">Coach</span>
+                <h3>For Coaches</h3>
+                <ol>
+                    <li>Fill out the Coach registration form.</li>
+                    <li>Create an account using the same email.</li>
+                    <li>Your profile enters <em>Under Review</em>.</li>
+                    <li>Once approved, start receiving trainees.</li>
+                </ol>
+                <a href="@ExternalFormLinks.CoachFormUrl" target="_blank" class="link">📋 Coach registration form</a>
+            </div>
+            <div class="how__card">
+                <span class="how__badge">Gym Owner</span>
+                <h3>For Gym Owners</h3>
+                <ol>
+                    <li>Fill out the Gym Owner registration form.</li>
+                    <li>Create an account using the same email.</li>
+                    <li>Your gym enters <em>Under Review</em>.</li>
+                    <li>Once approved, manage your gym dashboard.</li>
+                </ol>
+                <a href="@ExternalFormLinks.GymOwnerFormUrl" target="_blank" class="link">📋 Gym Owner registration form</a>
+            </div>
+        </div>
+    </div>
+</section>

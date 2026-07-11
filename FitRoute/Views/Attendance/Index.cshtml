@@ -1,0 +1,48 @@
+﻿@model List<FitRoute.Models.ViewModels.AttendanceRowViewModel>
+@{
+    ViewData["Title"] = "Attendance";
+}
+<h2>Attendance — Today</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.MemberName</td>
+                <td>@(row.CheckIn?.ToString("g") ?? "-")</td>
+                <td>@(row.CheckOut?.ToString("g") ?? "-")</td>
+                <td>@row.Status</td>
+                <td>
+                    @if (row.AttendanceId == null)
+                    {
+                        <form asp-action="CheckIn" method="post" style="display:inline">
+                            <input type="hidden" name="memberId" value="@row.MemberId" />
+                            <button class="btn btn-sm btn-success" type="submit">Check In</button>
+                        </form>
+                    }
+                    else if (row.CheckOut == null)
+                    {
+                        <form asp-action="CheckOut" method="post" style="display:inline">
+                            <input type="hidden" name="attendanceId" value="@row.AttendanceId" />
+                            <button class="btn btn-sm btn-warning" type="submit">Check Out</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Done</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

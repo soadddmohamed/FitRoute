@@ -1,0 +1,40 @@
+﻿@model List<FitRoute.Models.ViewModels.PendingGymPaymentViewModel>
+@{
+    ViewData["Title"] = "Pending Gym Payments";
+}
+<h2>Pending Gym Subscription Payments</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Gym</th>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th>Receipt</th>
+            <th>Paid On</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.GymName</td>
+                <td>@p.PlanName</td>
+                <td>@p.Amount.ToString("N2")</td>
+                <td><a href="@p.Receipt" target="_blank">View</a></td>
+                <td>@p.PaymentDate.ToString("g")</td>
+                <td>
+                    <form asp-action="ApprovePayment" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@p.GymPaymentId" />
+                        <button class="btn btn-sm btn-success" type="submit">Approve</button>
+                    </form>
+                    <form asp-action="RejectPayment" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@p.GymPaymentId" />
+                        <button class="btn btn-sm btn-danger" type="submit">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

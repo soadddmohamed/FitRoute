@@ -1,0 +1,38 @@
+﻿@model List<FitRoute.Models.ViewModels.FreezeRequestViewModel>
+@{
+    ViewData["Title"] = "Review Freeze Requests";
+}
+<h2>Pending Freeze Requests</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Membership</th>
+            <th>Requested</th>
+            <th>Duration</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.MemberName</td>
+                <td>@r.MembershipName</td>
+                <td>@r.RequestDate.ToString("g")</td>
+                <td>@r.Duration days</td>
+                <td>
+                    <form asp-action="Approve" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@r.FreezeRequestId" />
+                        <button class="btn btn-sm btn-success" type="submit">Approve</button>
+                    </form>
+                    <form asp-action="Reject" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@r.FreezeRequestId" />
+                        <button class="btn btn-sm btn-danger" type="submit">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

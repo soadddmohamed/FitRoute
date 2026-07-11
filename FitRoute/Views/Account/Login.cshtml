@@ -1,0 +1,41 @@
+﻿@model FitRoute.Models.ViewModels.LoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sign In — FitRoute</title>
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+<body>
+    <div class="modal open" aria-hidden="false">
+        <div class="modal__backdrop"></div>
+        <div class="modal__panel" role="dialog" aria-modal="true">
+            <a href="javascript:void(0);" onclick="history.back();" class="back">← Back</a>
+            <a href="javascript:void(0);" onclick="history.back();" class="modal__close" aria-label="Close">×</a>
+
+            <div class="step" data-step="signin">
+                <h2>Welcome back</h2>
+                <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <label>
+                        Username or Email
+                        <input asp-for="Username" required />
+                    </label>
+                    <span asp-validation-for="Username" class="error"></span>
+                    <label>
+                        Password
+                        <input asp-for="Password" type="password" required minlength="6" />
+                    </label>
+                    <span asp-validation-for="Password" class="error"></span>
+                    <div class="error">@Html.ValidationSummary()</div>
+                    <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+                </form>
+                <p class="muted center">New here? <a asp-controller="Home" asp-action="Index">Create an account</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,221 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Member Dashboard";
+}
+
+<style>
+    .fr-wrap {
+        background: #0e1013;
+        color: #f4f4f4;
+        border-radius: 20px;
+        padding: 2.5rem;
+        margin: 1rem 0;
+    }
+
+    .welcome-banner {
+        background: linear-gradient(135deg, #16181d, #1c2530);
+        border: 1px solid #24272e;
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .fr-badge {
+        padding: .35rem .9rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: .8rem;
+        background: #1c3a2e;
+        color: #3ddc84;
+    }
+
+    .sub-alert {
+        background: linear-gradient(135deg, #1c2c3a, #16181d);
+        border: 1px solid #24272e;
+        border-radius: 16px;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+        .sub-alert .label {
+            color: #9a9fa8;
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .sub-alert .date {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+    .status-pill {
+        padding: .35rem .9rem;
+        border-radius: 50px;
+        font-size: .8rem;
+        font-weight: 700;
+        background: #1c3a2e;
+        color: #3ddc84;
+    }
+
+    .section-title {
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+    }
+
+    .info-card {
+        background: #16181d;
+        border: 1px solid #24272e;
+        border-radius: 16px;
+        padding: 1.75rem;
+        height: 100%;
+    }
+
+        .info-card h5 {
+            font-weight: 700;
+        }
+
+    .progress-track {
+        background: #22252c;
+        border-radius: 50px;
+        height: 10px;
+        overflow: hidden;
+        margin: .75rem 0 .25rem;
+    }
+
+    .progress-fill {
+        background: linear-gradient(90deg,#3ddc84,#4da6ff);
+        height: 100%;
+        border-radius: 50px;
+    }
+
+    .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0 0;
+    }
+
+        .checklist li {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .5rem 0;
+            border-bottom: 1px solid #24272e;
+            font-size: .92rem;
+        }
+
+            .checklist li:last-child {
+                border-bottom: none;
+            }
+
+        .checklist input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #3ddc84;
+        }
+</style>
+
+<div class="container">
+    <div class="fr-wrap">
+        <div class="welcome-banner d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <span class="fr-badge mb-2 d-inline-block">Member</span>
+                <h2 class="mb-1">Welcome back 👋</h2>
+                <p class="text-secondary mb-0">Keep pushing towards your goals — consistency is key.</p>
+            </div>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light">Back to Home</a>
+        </div>
+
+        <div class="sub-alert">
+            <div>
+                <div class="label">Subscription Expiry Date</div>
+                <div class="date">01/09/2026</div>
+            </div>
+            <span class="status-pill">● Active</span>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h5>🥗 Nutrition — Calorie Overview</h5>
+                    <p class="text-secondary mb-1">1,450 / 2,000 kcal consumed today</p>
+                    <div class="progress-track"><div class="progress-fill" style="width:72%;"></div></div>
+                    <div class="d-flex justify-content-between text-secondary" style="font-size:.85rem;">
+                        <span>Protein: 110g</span>
+                        <span>Carbs: 140g</span>
+                        <span>Fat: 45g</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h5>🏋️ Fitness — Today's Workout</h5>
+                    <ul class="checklist">
+                        <li><input type="checkbox" checked disabled /> Warm-up (10 min)</li>
+                        <li><input type="checkbox" checked disabled /> Strength training — Upper body</li>
+                        <li><input type="checkbox" disabled /> Cardio — 20 min treadmill</li>
+                        <li><input type="checkbox" disabled /> Cool-down & stretching</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="section-title">🏋️ Fitness Programs</h5>
+        <div class="row g-4 mb-5">
+            <div class="col-md-4 col-6">
+                <div class="info-card text-center">
+                    <div style="font-size:2rem;">💪</div>
+                    <h6 class="mt-2">Strength Training</h6>
+                    <p class="text-secondary" style="font-size:.85rem;">Build muscle and power with structured lifting programs.</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="info-card text-center">
+                    <div style="font-size:2rem;">🏃</div>
+                    <h6 class="mt-2">Cardio</h6>
+                    <p class="text-secondary" style="font-size:.85rem;">Improve endurance and heart health with cardio routines.</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="info-card text-center">
+                    <div style="font-size:2rem;">🧘</div>
+                    <h6 class="mt-2">Yoga</h6>
+                    <p class="text-secondary" style="font-size:.85rem;">Enhance flexibility, balance, and mental focus.</p>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="section-title">🥗 Nutrition Plans</h5>
+        <div class="row g-4">
+            <div class="col-md-4 col-6">
+                <div class="info-card text-center">
+                    <div style="font-size:2rem;">🍗</div>
+                    <h6 class="mt-2">High Protein</h6>
+                    <p class="text-secondary" style="font-size:.85rem;">Fuel muscle recovery and growth with protein-rich meals.</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="info-card text-center">
+                    <div style="font-size:2rem;">🥑</div>
+                    <h6 class="mt-2">Keto</h6>
+                    <p class="text-secondary" style="font-size:.85rem;">Low-carb, high-fat meal plans for fat loss and energy.</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="info-card text-center">
+                    <div style="font-size:2rem;">🥗</div>
+                    <h6 class="mt-2">Weight Loss</h6>
+                    <p class="text-secondary" style="font-size:.85rem;">Balanced calorie-controlled plans to help you shed weight.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

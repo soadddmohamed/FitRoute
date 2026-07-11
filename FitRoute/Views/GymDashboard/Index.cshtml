@@ -1,0 +1,292 @@
+﻿@model List<FitRoute.Models.User>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Gym Admin Dashboard";
+}
+
+<style>
+    .fr-wrap {
+        background: #0e1013;
+        color: #f4f4f4;
+        border-radius: 20px;
+        padding: 2.5rem;
+        margin: 1rem 0;
+    }
+
+    .fr-header h2 {
+        font-weight: 800;
+        margin-bottom: .2rem;
+    }
+
+    .fr-header p {
+        color: #9a9fa8;
+    }
+
+    .fr-badge {
+        padding: .35rem .9rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: .8rem;
+    }
+
+    .fr-badge--active {
+        background: #1c3a2e;
+        color: #3ddc84;
+    }
+
+    .metric-card {
+        background: #16181d;
+        border: 1px solid #24272e;
+        border-radius: 14px;
+        padding: 1.5rem;
+        transition: transform .15s ease;
+        height: 100%;
+    }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            border-color: #3ddc84;
+        }
+
+        .metric-card .icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: .75rem;
+        }
+
+    .metric-value {
+        font-size: 1.9rem;
+        font-weight: 700;
+    }
+
+    .metric-label {
+        color: #9a9fa8;
+        font-size: .85rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+
+    .fr-table-wrap {
+        background: #16181d;
+        border: 1px solid #24272e;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 2.5rem;
+    }
+
+    .fr-table {
+        width: 100%;
+        border-collapse: collapse;
+        color: #f4f4f4;
+    }
+
+        .fr-table th {
+            text-align: left;
+            padding: 1rem 1.25rem;
+            background: #1c1f26;
+            color: #9a9fa8;
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            font-weight: 700;
+        }
+
+        .fr-table td {
+            padding: 1rem 1.25rem;
+            border-top: 1px solid #24272e;
+            vertical-align: middle;
+        }
+
+    .avatar-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #1c2c3a;
+        color: #4da6ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: .95rem;
+    }
+
+    .status-pill {
+        padding: .3rem .8rem;
+        border-radius: 50px;
+        font-size: .78rem;
+        font-weight: 700;
+    }
+
+    .status-active {
+        background: #1c3a2e;
+        color: #3ddc84;
+    }
+
+    .status-inactive {
+        background: #3a1c1c;
+        color: #ff6b6b;
+    }
+
+    .quick-link {
+        background: #16181d;
+        border: 1px solid #24272e;
+        border-radius: 14px;
+        padding: 1.25rem 1.5rem;
+        color: #f4f4f4;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all .15s ease;
+    }
+
+        .quick-link:hover {
+            background: #1c1f26;
+            border-color: #3ddc84;
+            color: #3ddc84;
+        }
+
+        .quick-link .icon-wrap {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #22252c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+    .empty-state {
+        background: #16181d;
+        border: 1px dashed #333;
+        border-radius: 14px;
+        padding: 2rem;
+        text-align: center;
+        color: #9a9fa8;
+    }
+</style>
+
+<div class="container">
+    <div class="fr-wrap">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 fr-header mb-4">
+            <div>
+                <h2>Gym Admin Dashboard</h2>
+                <p class="mb-0">Overview of your gym's performance</p>
+            </div>
+            <span class="fr-badge fr-badge--active">● Active</span>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3 col-6">
+                <div class="metric-card">
+                    <div class="icon" style="background:#1c2c3a;color:#4da6ff;">🏋️</div>
+                    <div class="metric-value">@ViewBag.ActiveTrainers</div>
+                    <div class="metric-label">Active Trainers</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="metric-card">
+                    <div class="icon" style="background:#1c3a2e;color:#3ddc84;">👥</div>
+                    <div class="metric-value">@ViewBag.TotalMembers</div>
+                    <div class="metric-label">Total Members</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="metric-card">
+                    <div class="icon" style="background:#3a2e1c;color:#ffb347;">💰</div>
+                    <div class="metric-value">@(((decimal)ViewBag.MonthlyIncome).ToString("N0")) EGP</div>
+                    <div class="metric-label">Monthly Revenue</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="metric-card">
+                    <div class="icon" style="background:#3a1c1c;color:#ff6b6b;">❄️</div>
+                    <div class="metric-value">@ViewBag.PendingFreezeRequests</div>
+                    <div class="metric-label">Pending Freezes</div>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="text-secondary mb-3">Active Trainers</h5>
+        @if (Model != null && Model.Any())
+        {
+            <div class="fr-table-wrap">
+                <table class="fr-table">
+                    <thead>
+                        <tr>
+                            <th>Trainer</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">@t.FullName.Substring(0, 1).ToUpper()</div>
+                                        <span>@t.FullName</span>
+                                    </div>
+                                </td>
+                                <td>@t.Email</td>
+                                <td>@(t.Phone ?? "-")</td>
+                                <td>
+                                    @if (t.Status == FitRoute.Models.UserStatus.Active)
+                                    {
+                                        <span class="status-pill status-active">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-pill status-inactive">@t.Status</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">No trainers found for your gym yet.</div>
+        }
+
+        <h5 class="text-secondary mb-3 mt-5">Quick Actions</h5>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <a href="/Attendance" class="quick-link">
+                    <span class="icon-wrap">📋</span>
+                    <div>
+                        <div class="fw-semibold">Attendance</div>
+                        <small class="text-secondary">Check-in / Check-out members</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="/Freeze/Review" class="quick-link">
+                    <span class="icon-wrap">❄️</span>
+                    <div>
+                        <div class="fw-semibold">Freeze Requests</div>
+                        <small class="text-secondary">Approve or reject requests</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="/Finance" class="quick-link">
+                    <span class="icon-wrap">📊</span>
+                    <div>
+                        <div class="fw-semibold">Finance</div>
+                        <small class="text-secondary">Track income & expenses</small>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

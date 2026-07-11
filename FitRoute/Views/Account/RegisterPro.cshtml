@@ -1,0 +1,43 @@
+﻿@model FitRoute.Models.ViewModels.RegisterProViewModel
+@{
+    Layout = null;
+    var title = Model.Role == "Gym" ? "Gym Owner sign up" : "Coach sign up";
+    var noticeText = Model.Role == "Gym"
+        ? "First time here? Please complete the Gym Owner registration form (link coming soon), then create your account with the same email."
+        : "First time here? Please complete the Coach registration form (link coming soon), then create your account with the same email.";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>@title — FitRoute</title>
+    <link rel="stylesheet" href="~/style.css" />
+</head>
+<body>
+    <div class="modal open" aria-hidden="false">
+        <div class="modal__panel" role="dialog" aria-modal="true">
+            <a href="/" class="modal__close" aria-label="Close">×</a>
+            <div class="step" data-step="pro-signup">
+                <h2>@title</h2>
+                <div class="notice">@noticeText</div>
+                <form asp-controller="Account" asp-action="RegisterPro" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input asp-for="Role" type="hidden" />
+                    <label>
+                        Email
+                        <input asp-for="Email" type="email" required />
+                    </label>
+                    <span asp-validation-for="Email" class="error"></span>
+                    <label>
+                        Password
+                        <input asp-for="Password" type="password" required minlength="6" />
+                    </label>
+                    <span asp-validation-for="Password" class="error"></span>
+                    <div class="error">@Html.ValidationSummary()</div>
+                    <button class="btn btn--primary btn--block" type="submit">Create account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

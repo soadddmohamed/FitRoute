@@ -1,0 +1,23 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Under Review — FitRoute</title>
+    <link rel="stylesheet" href="~/style.css" />
+</head>
+<body>
+    <div class="modal open" aria-hidden="false">
+        <div class="modal__panel" role="dialog" aria-modal="true">
+            <div class="step" data-step="dashboard">
+                <h2>Welcome 👋</h2>
+                <div class="status status--review">Under Review</div>
+                <p class="muted">@TempData["DashMsg"]</p>
+                <a href="/" class="btn btn--outline btn--block">Close</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

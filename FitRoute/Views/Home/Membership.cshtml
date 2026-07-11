@@ -1,0 +1,19 @@
+﻿@{
+    Layout = "_SiteLayout";
+    ViewData["Title"] = "Membership";
+}
+<section class="view active" data-view="membership">
+    <div class="container">
+        <span class="eyebrow">Membership</span>
+        <h1>Plans for everyone</h1>
+        <p class="lead">Pick the plan that fits your role and goals. Cancel anytime.</p>
+
+        <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="user" role="tab">For Users</button>
+            <button class="tab" data-tab="coach" role="tab">For Coaches</button>
+            <button class="tab" data-tab="gym" role="tab">For Gym Owners</button>
+        </div>
+
+        <div class="plans" id="plans"></div>
+    </div>
+</section>

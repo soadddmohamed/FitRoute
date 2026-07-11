@@ -1,0 +1,47 @@
+﻿@model FitRoute.Models.ViewModels.RegisterProViewModel
+@using FitRoute.Models.Constants
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Gym Owner sign up — FitRoute</title>
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+<body>
+    <div class="modal open" aria-hidden="false">
+        <div class="modal__backdrop"></div>
+        <div class="modal__panel" role="dialog" aria-modal="true">
+            <a href="javascript:void(0);" onclick="history.back();" class="back">← Back</a>
+            <a href="javascript:void(0);" onclick="history.back();" class="modal__close" aria-label="Close">×</a>
+
+            <div class="step" data-step="pro-signup">
+                <h2>Gym Owner sign up</h2>
+                <div class="notice">
+                    First time here? Please
+                    <a href="@ExternalFormLinks.GymOwnerFormUrl" target="_blank"><strong>complete the Gym Owner registration form</strong></a>
+                    (link coming soon), then create your account with the <strong>same email</strong>.
+                </div>
+                <form asp-controller="Account" asp-action="RegisterPro" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input asp-for="Role" type="hidden" value="Gym" />
+                    <label>
+                        Email
+                        <input asp-for="Email" type="email" required />
+                    </label>
+                    <span asp-validation-for="Email" class="error"></span>
+                    <label>
+                        Password
+                        <input asp-for="Password" type="password" required minlength="6" />
+                    </label>
+                    <span asp-validation-for="Password" class="error"></span>
+                    <div class="error">@Html.ValidationSummary()</div>
+                    <button class="btn btn--primary btn--block" type="submit">Create account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

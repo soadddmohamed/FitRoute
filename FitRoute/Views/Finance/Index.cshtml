@@ -1,0 +1,36 @@
+﻿@model List<FitRoute.Models.Transaction>
+@{
+    ViewData["Title"] = "Finance";
+}
+<h2>Transactions</h2>
+
+<p>
+    <strong>Total Income:</strong> @ViewBag.TotalIncome.ToString("N2") EGP &nbsp;|&nbsp;
+    <strong>Total Expense:</strong> @ViewBag.TotalExpense.ToString("N2") EGP
+</p>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Log New Transaction</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Payment Method</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.TransactionDate.ToString("g")</td>
+                <td>@t.Type</td>
+                <td>@t.Category</td>
+                <td>@t.PaymentMethod</td>
+                <td>@t.Amount.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>

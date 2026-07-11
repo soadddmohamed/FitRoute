@@ -1,0 +1,206 @@
+﻿@model List<FitRoute.Models.User>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Trainer Dashboard";
+}
+
+<style>
+    .fr-wrap {
+        background: #0e1013;
+        color: #f4f4f4;
+        border-radius: 20px;
+        padding: 2.5rem;
+        margin: 1rem 0;
+    }
+
+    .fr-header h2 {
+        font-weight: 800;
+        margin-bottom: .2rem;
+    }
+
+    .fr-header p {
+        color: #9a9fa8;
+    }
+
+    .fr-badge {
+        padding: .35rem .9rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: .8rem;
+        background: #1c2c3a;
+        color: #4da6ff;
+    }
+
+    .metric-card {
+        background: #16181d;
+        border: 1px solid #24272e;
+        border-radius: 14px;
+        padding: 1.5rem;
+        height: 100%;
+    }
+
+    .metric-value {
+        font-size: 1.9rem;
+        font-weight: 700;
+    }
+
+    .metric-label {
+        color: #9a9fa8;
+        font-size: .85rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+
+    .fr-table-wrap {
+        background: #16181d;
+        border: 1px solid #24272e;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 2.5rem;
+    }
+
+    .fr-table {
+        width: 100%;
+        border-collapse: collapse;
+        color: #f4f4f4;
+    }
+
+        .fr-table th {
+            text-align: left;
+            padding: 1rem 1.25rem;
+            background: #1c1f26;
+            color: #9a9fa8;
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            font-weight: 700;
+        }
+
+        .fr-table td {
+            padding: 1rem 1.25rem;
+            border-top: 1px solid #24272e;
+            vertical-align: middle;
+        }
+
+    .avatar-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #1c2c3a;
+        color: #4da6ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: .95rem;
+    }
+
+    .fr-btn {
+        border: none;
+        padding: .45rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: .8rem;
+        cursor: pointer;
+        margin-right: .4rem;
+        transition: opacity .15s ease;
+    }
+
+        .fr-btn:hover {
+            opacity: .85;
+        }
+
+    .fr-btn-diet {
+        background: #4da6ff;
+        color: #05202e;
+    }
+
+    .fr-btn-workout {
+        background: #3ddc84;
+        color: #05130b;
+    }
+
+    .empty-state {
+        background: #16181d;
+        border: 1px dashed #333;
+        border-radius: 14px;
+        padding: 3rem;
+        text-align: center;
+        color: #9a9fa8;
+    }
+</style>
+
+<div class="container">
+    <div class="fr-wrap">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 fr-header mb-4">
+            <div>
+                <h2>Trainer Dashboard</h2>
+                <p class="mb-0">Manage your assigned members and sessions</p>
+            </div>
+            <span class="fr-badge">Trainer</span>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4 col-6">
+                <div class="metric-card">
+                    <div class="metric-value">@ViewBag.AssignedCount</div>
+                    <div class="metric-label">Active Clients</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="metric-card">
+                    <div class="metric-value">34</div>
+                    <div class="metric-label">Hours Coached</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="metric-card">
+                    <div class="metric-value">@DateTime.Now.ToString("dddd")</div>
+                    <div class="metric-label">Today's Schedule</div>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="text-secondary mb-3">My Trainees</h5>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="fr-table-wrap">
+                <table class="fr-table">
+                    <thead>
+                        <tr>
+                            <th>Trainee</th>
+                            <th>Goal</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">@m.FullName.Substring(0, 1).ToUpper()</div>
+                                        <span>@m.FullName</span>
+                                    </div>
+                                </td>
+                                <td>@(m.Goal ?? "-")</td>
+                                <td>
+                                    <button class="fr-btn fr-btn-diet" onclick="alert('Diet plan module coming soon.')">View Diet Plan</button>
+                                    <button class="fr-btn fr-btn-workout" onclick="alert('Workout update module coming soon.')">Update Workout</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <h5>No members assigned yet</h5>
+                <p class="mb-0">Once the Gym Admin assigns members to you, they'll appear here.</p>
+            </div>
+        }
+    </div>
+</div>

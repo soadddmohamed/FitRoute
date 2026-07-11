@@ -1,0 +1,41 @@
+﻿@model List<FitRoute.Models.ViewModels.FreezeRequestViewModel>
+@{
+    ViewData["Title"] = "My Freeze Requests";
+}
+<h2>My Freeze Requests</h2>
+
+@if (ViewBag.ActiveMembershipId != null)
+{
+    <form asp-action="Submit" method="post" class="mb-4">
+        <input type="hidden" name="MemberMembershipId" value="@ViewBag.ActiveMembershipId" />
+        <label>Duration (days)</label>
+        <input type="number" name="Duration" min="1" max="90" required />
+        <button class="btn btn-primary" type="submit">Submit Freeze Request</button>
+    </form>
+}
+else
+{
+    <p class="text-muted">You have no active membership to freeze.</p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Membership</th>
+            <th>Requested</th>
+            <th>Duration</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.MembershipName</td>
+                <td>@r.RequestDate.ToString("g")</td>
+                <td>@r.Duration days</td>
+                <td>@r.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
